@@ -1,0 +1,25 @@
+name: Hemaura Telegram Post
+
+on:
+  schedule:
+    - cron: '30 3 * * *'
+    - cron: '30 12 * * *'
+  workflow_dispatch:
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Install deps
+        run: pip install requests
+      - name: Post to Telegram
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          GROQ_KEY: ${{ secrets.GROQ_KEY }}
+          CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
+        run: python Post.py
